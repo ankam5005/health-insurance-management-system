@@ -1,0 +1,43 @@
+
+server:
+  port: 8082
+  servlet:
+    context-path: /healthsure.com/policy-service
+
+spring:
+  application:
+    name: policy-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/healthsure_policy
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  jackson:
+    default-property-inclusion: non_null
+
+services:
+  member:
+    base-url: http://localhost:8081
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
