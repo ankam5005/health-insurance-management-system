@@ -1,0 +1,74 @@
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: member-service
+          uri: lb://MEMBER-SERVICE
+          predicates:
+            - Path=/api/members/**
+          filters:
+            - PrefixPath=/healthsure.com/member-service
+
+        - id: plan-service
+          uri: lb://PLAN-SERVICE
+          predicates:
+            - Path=/api/plans/**
+          filters:
+            - PrefixPath=/healthsure.com/plan-service
+
+        - id: policy-service
+          uri: lb://POLICY-SERVICE
+          predicates:
+            - Path=/api/policies/**
+          filters:
+            - PrefixPath=/healthsure.com/policy-service
+
+        - id: payment-service
+          uri: lb://PAYMENT-SERVICE
+          predicates:
+            - Path=/api/payments/**
+          filters:
+            - PrefixPath=/healthsure.com/payment-service
+
+        - id: claims-service
+          uri: lb://CLAIMS-SERVICE
+          predicates:
+            - Path=/api/claims/**
+          filters:
+            - PrefixPath=/healthsure.com/claims-service
+
+        - id: notification-service
+          uri: lb://NOTIFICATION-SERVICE
+          predicates:
+            - Path=/api/notifications/**
+          filters:
+            - PrefixPath=/healthsure.com/notification-service
+
+        - id: document-service
+          uri: lb://DOCUMENT-SERVICE
+          predicates:
+            - Path=/api/documents/**
+          filters:
+            - PrefixPath=/healthsure.com/document-service
+
+        - id: provider-service
+          uri: lb://PROVIDER-SERVICE
+          predicates:
+            - Path=/api/providers/**
+          filters:
+            - PrefixPath=/healthsure.com/provider-service
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
