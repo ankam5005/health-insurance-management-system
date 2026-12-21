@@ -63,6 +63,13 @@ spring:
             - Path=/api/providers/**
           filters:
             - PrefixPath=/healthsure.com/provider-service
+            
+        - id: auth-service
+        uri: lb://AUTH-SERVICE
+        predicates:
+          - Path=/api/auth/**
+        filters:
+          - PrefixPath=/healthsure.com/auth-service
 
 eureka:
   client:
