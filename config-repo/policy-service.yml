@@ -9,7 +9,7 @@ spring:
     name: policy-service
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/healthsure_policy
+    url: jdbc:postgresql://localhost:5432/policy_db
     username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
