@@ -1,10 +1,17 @@
-
 server:
   port: 8080
+
+
+application:
+ version: 1.0.0
+
 
 spring:
   application:
     name: api-gateway
+  config:
+   import: configserver:http://localhost:8888
+
   cloud:
     gateway:
       routes:
@@ -41,7 +48,7 @@ spring:
           predicates:
             - Path=/api/claims/**
           filters:
-            - PrefixPath=/healthsure.com/claims-service
+            - PrefixPath=/healthsure.com/claim-service
 
         - id: notification-service
           uri: lb://NOTIFICATION-SERVICE
@@ -69,7 +76,8 @@ spring:
           predicates:
             - Path=/api/auth/**
           filters:
-            - PrefixPath=/healthsure.com/auth-service
+           - PrefixPath=/healthsure.com/auth-service
+
 
 eureka:
   client:
