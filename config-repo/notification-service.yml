@@ -1,3 +1,7 @@
+
+application:
+  version: 1.0.0
+
 server:
   port: 8090
   servlet:
@@ -7,11 +11,21 @@ spring:
   application:
     name: notification-service
   config:
-    import: configserver:http://localhost:8888
+   import: configserver:http://localhost:8888
+
   datasource:
     url: jdbc:postgresql://localhost:5432/notification_db
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
+
+    hikari:
+      pool-name: NotificationServiceHikariPool
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
   jpa:
     hibernate:
       ddl-auto: update
@@ -19,8 +33,17 @@ spring:
     properties:
       hibernate:
         format_sql: true
+
   jackson:
     default-property-inclusion: non-null
+
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+    cache: false
+
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     consumer:
@@ -33,10 +56,9 @@ spring:
         spring.json.use.type.headers: false
         spring.json.value.default.type: com.healthsure.notification.event.PaymentEvent
 
-logging:
-  level:
-    root: INFO
-    com.healthsure.notification: DEBUG
+security:
+  jwt:
+    secret: ${JWT_SECRET}
 
 eureka:
   client:
@@ -46,3 +68,8 @@ eureka:
     fetch-registry: true
   instance:
     prefer-ip-address: true
+
+logging:
+  level:
+    root: INFO
+    com.healthsure.notification: DEBUG
