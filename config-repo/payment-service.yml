@@ -47,6 +47,11 @@ spring:
       properties:
         enable.idempotence: true
         max.in.flight.requests.per.connection: 5
+        
+payment:
+  outbox:
+    poll-interval: 5000
+    batch-size: 50
 
 management:
   endpoints:
