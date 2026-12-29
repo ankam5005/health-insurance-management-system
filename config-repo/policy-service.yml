@@ -1,4 +1,7 @@
 
+application:
+  version: 1.0.0
+
 server:
   port: 8082
   servlet:
@@ -7,12 +10,22 @@ server:
 spring:
   application:
     name: policy-service
+  config:
+   import: configserver:http://localhost:8888
 
   datasource:
     url: jdbc:postgresql://localhost:5432/policy_db
     username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
+
+    hikari:
+      pool-name: PolicyServiceHikariPool
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
 
   jpa:
     hibernate:
@@ -22,12 +35,18 @@ spring:
       hibernate:
         format_sql: true
 
+  sql:
+    init:
+      mode: always
+
   jackson:
-    default-property-inclusion: non_null
+    default-property-inclusion: non-null
 
 services:
   member:
-    base-url: http://localhost:8081
+    base-url: http://localhost:8081/healthsure.com/member-service
+  plan:
+    base-url: http://localhost:8083/healthsure.com/plan-service
 
 springdoc:
   api-docs:
