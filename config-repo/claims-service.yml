@@ -1,4 +1,7 @@
 
+application:
+  version: 1.0.0
+
 server:
   port: 8085
   servlet:
@@ -7,12 +10,22 @@ server:
 spring:
   application:
     name: claims-service
+  config:
+   import: configserver:http://localhost:8888
 
   datasource:
     url: jdbc:postgresql://localhost:5432/claim_db
-    username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD}
+    username: postgres
+    password: postgres
     driver-class-name: org.postgresql.Driver
+
+    hikari:
+      pool-name: ClaimsServiceHikariPool
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
 
   jpa:
     hibernate:
@@ -23,18 +36,13 @@ spring:
         format_sql: true
 
   jackson:
-    default-property-inclusion: non_null
+    default-property-inclusion: non-null
 
 management:
   endpoints:
     web:
       exposure:
         include: health,info
-
-logging:
-  level:
-    root: INFO
-    com.healthsure.claim: DEBUG
 
 eureka:
   client:
@@ -44,3 +52,8 @@ eureka:
     fetch-registry: true
   instance:
     prefer-ip-address: true
+
+logging:
+  level:
+    root: INFO
+    com.healthsure.claim: DEBUG
