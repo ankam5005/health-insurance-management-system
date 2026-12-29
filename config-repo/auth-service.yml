@@ -1,22 +1,30 @@
 
+application:
+  version: 1.0.0
+
 server:
   port: 8089
   servlet:
     context-path: /healthsure.com/auth-service
-app:
-  jwt:
-    secret: ${JWT_SECRET}
-    expiration: 900000
-    refresh-expiration: 604800000
 
 spring:
   application:
     name: auth-service
+  config:
+   import: configserver:http://localhost:8888		
 
   datasource:
     url: jdbc:postgresql://localhost:5432/auth_db
     username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD}
+
+    hikari:
+      pool-name: AuthServiceHikariPool
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
 
   jpa:
     hibernate:
@@ -26,13 +34,23 @@ spring:
       hibernate:
         format_sql: true
 
+security:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration: 3600000
+
+healthsure:
+  member-service:
+    base-url: http://localhost:8081/healthsure.com/member-service
+  notification-service:
+    base-url: http://localhost:8090/healthsure.com/notification-service
+
 eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka/
     register-with-eureka: true
     fetch-registry: true
-
   instance:
     prefer-ip-address: true
 
@@ -40,3 +58,6 @@ logging:
   level:
     root: INFO
     com.healthsure.auth: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.web.servlet.DispatcherServlet: DEBUG
+    org.springframework.web.client: DEBUG
