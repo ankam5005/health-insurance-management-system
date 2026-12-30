@@ -38,6 +38,9 @@ security:
   jwt:
     secret: ${JWT_SECRET}
     expiration: 3600000
+  service:
+    clients:
+      kyc-service: ${KYC_SERVICE_CLIENT_SECRET}
 
 healthsure:
   member-service:
