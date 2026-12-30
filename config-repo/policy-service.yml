@@ -46,7 +46,7 @@ services:
   member:
     base-url: http://localhost:8081/healthsure.com/member-service
   plan:
-    base-url: http://localhost:8083/healthsure.com/plan-service
+    base-url: http://localhost:8084/healthsure.com/plan-service
 
 springdoc:
   api-docs:
