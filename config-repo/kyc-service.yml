@@ -1,28 +1,37 @@
+
 application:
-   version: 1.0.0
+  version: 1.0.0
+
 server:
   port: 8082
   servlet:
-    context-path: /healthsure.com/verification-service
+    context-path: /healthsure.com/kyc-service
 
 spring:
   application:
-    name: central-verification-service
+    name: kyc-service
   config:
-   import: configserver:http://localhost:8888 
+   import: configserver:http://localhost:8888
 
   cloud:
     config:
-      name: central-verification-service
+      name: kyc-service
       fail-fast: false
 
   # PostgreSQL
   datasource:
-    url: ${VERIFICATION_DB_URL:jdbc:postgresql://localhost:5432/healthsure_verification_db}
+    url: ${KYC_DB_URL:jdbc:postgresql://localhost:5432/kyc_db}
     username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD}
 
-  # JPA
+    hikari:
+      pool-name: KycServiceHikariPool
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
   jpa:
     hibernate:
       ddl-auto: update
@@ -31,12 +40,47 @@ spring:
       hibernate:
         format_sql: true
 
-# JWT configuration
+  # JWT Resource Server
+  security:
+    oauth2:
+      resourceserver:
+        jwt: {}
+        # JWT decoding is configured using a custom JwtDecoder bean
+        # because HealthSure uses a shared HS256 secret.
+
 security:
   jwt:
     secret: ${JWT_SECRET}
 
-# Eureka Client
+services:
+  document:
+    base-url: ${DOCUMENT_SERVICE_URL:http://localhost:8086/healthsure.com/document-service}
+
+  member:
+    base-url: ${MEMBER_SERVICE_URL:http://localhost:8081/healthsure.com/member-service}
+
+  verification:
+    base-url: ${VERIFICATION_SERVICE_URL:http://localhost:9090/healthsure.com/verification-service}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    display-request-duration: true
+    show-actuator: false
+
 eureka:
   client:
     register-with-eureka: true
@@ -46,13 +90,3 @@ eureka:
   instance:
     prefer-ip-address: true
     instance-id: ${spring.application.name}:${server.port}
-
-# Actuator
-management:
-  endpoints:
-    web:
-      exposure:
-        include: health,info
-  endpoint:
-    health:
-      show-details: never
