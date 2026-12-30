@@ -3,7 +3,7 @@ application:
   version: 1.0.0
 
 server:
-  port: 8085
+  port: 8086
   servlet:
     context-path: /healthsure.com/claims-service
 
