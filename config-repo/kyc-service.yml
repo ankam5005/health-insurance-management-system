@@ -10,8 +10,9 @@ server:
 spring:
   application:
     name: kyc-service
+
   config:
-   import: configserver:http://localhost:8888
+    import: configserver:http://localhost:8888
 
   cloud:
     config:
@@ -23,7 +24,6 @@ spring:
     url: ${KYC_DB_URL:jdbc:postgresql://localhost:5432/kyc_db}
     username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD}
-
     hikari:
       pool-name: KycServiceHikariPool
       maximum-pool-size: 10
@@ -45,15 +45,14 @@ spring:
     oauth2:
       resourceserver:
         jwt: {}
-        # JWT decoding is configured using a custom JwtDecoder bean
-        # because HealthSure uses a shared HS256 secret.
 
 security:
   jwt:
     secret: ${JWT_SECRET}
+
   service:
     client-id: kyc-service
-    client-secret: ${KYC_SERVICE_CLIENT_SECRE
+    client-secret: ${KYC_SERVICE_CLIENT_SECRET}
 
 services:
   document:
@@ -70,6 +69,7 @@ management:
     web:
       exposure:
         include: health,info
+
   endpoint:
     health:
       show-details: never
@@ -77,6 +77,7 @@ management:
 springdoc:
   api-docs:
     path: /v3/api-docs
+
   swagger-ui:
     path: /swagger-ui.html
     operations-sorter: method
@@ -90,6 +91,7 @@ eureka:
     fetch-registry: true
     service-url:
       defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
+
   instance:
     prefer-ip-address: true
     instance-id: ${spring.application.name}:${server.port}
