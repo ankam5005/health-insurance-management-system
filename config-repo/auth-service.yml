@@ -1,6 +1,5 @@
 
-application:
-  version: 1.0.0
+version: 1.0.0
 
 server:
   port: 8089
@@ -10,14 +9,14 @@ server:
 spring:
   application:
     name: auth-service
+
   config:
-   import: configserver:http://localhost:8888		
+    import: configserver:http://localhost:8888
 
   datasource:
     url: jdbc:postgresql://localhost:5432/auth_db
     username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD}
-
     hikari:
       pool-name: AuthServiceHikariPool
       maximum-pool-size: 10
@@ -38,13 +37,25 @@ security:
   jwt:
     secret: ${JWT_SECRET}
     expiration: 3600000
+    service-expiration: 300000
+
   service:
     clients:
       kyc-service: ${KYC_SERVICE_CLIENT_SECRET}
 
+    audiences:
+      - member-service
+      - document-service
+
+    permissions:
+      kyc-service:
+        - member:validate
+        - document:upload
+
 healthsure:
   member-service:
     base-url: http://localhost:8081/healthsure.com/member-service
+
   notification-service:
     base-url: http://localhost:8090/healthsure.com/notification-service
 
@@ -54,6 +65,7 @@ eureka:
       defaultZone: http://localhost:8761/eureka/
     register-with-eureka: true
     fetch-registry: true
+
   instance:
     prefer-ip-address: true
 
