@@ -3,7 +3,7 @@ application:
   version: 1.0.0
 
 server:
-  port: 8083
+  port: 8084
   servlet:
     context-path: /healthsure.com/plan-service
 
