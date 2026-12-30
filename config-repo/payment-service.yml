@@ -52,6 +52,16 @@ payment:
   outbox:
     poll-interval: 5000
     batch-size: 50
+    
+healthsure:
+  document:
+    service:
+      base-url: http://localhost:8086/healthsure.com/document-service
+      
+razorpay:
+  key-id: ${RAZORPAY_KEY_ID}
+  key-secret: ${RAZORPAY_KEY_SECRET}
+  webhook-secret: ${RAZORPAY_WEBHOOK_SECRET}
 
 management:
   endpoints:
